@@ -5550,6 +5550,15 @@ html[data-portfolio-theme="light"] .certificate-grid .certificate-card:hover .ce
    RESPONSIVE FIXES: header, hero, mobile browser height
 ========================================== */
 
+html {
+  overflow-x: clip;
+}
+
+.recognition-title,
+.recognition-content {
+  min-width: 0;
+}
+
 /* Mobile browser address bar ki wajah se 100vh na hile */
 .cinematic-hero,
 .hero {
