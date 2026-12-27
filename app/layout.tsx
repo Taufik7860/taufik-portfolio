@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import PortfolioLightControl from "./components/PortfolioLightControl";
 import "./globals.css";
@@ -13,7 +13,15 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#08070c",
+};
+
 export const metadata: Metadata = {
+  metadataBase: new URL("https://taufik-ali-portfolio.vercel.app"),
   title: "Taufik Ali — Data Science & AI/ML",
   description:
     "Portfolio of Taufik Ali, an aspiring data scientist and AI/ML enthusiast building useful things with data, intelligent systems, and IoT.",
@@ -22,6 +30,7 @@ export const metadata: Metadata = {
     description:
       "Exploring intelligence. Engineering the future. Discover Taufik Ali's projects in data science, AI, machine learning, and IoT.",
     type: "website",
+    url: "https://taufik-ali-portfolio.vercel.app",
   },
 };
 
