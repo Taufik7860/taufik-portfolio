@@ -5582,6 +5582,9 @@ html {
 @media (max-width: 760px) {
   .brand-name { font-size: 11px; letter-spacing: .16em; }
   .brand-sub { font-size: 7px; letter-spacing: .18em; }
+  .site-header {
+    padding-right: 76px;
+  }
   .mobile-nav-toggle { flex: 0 0 auto; }
   .main-nav { max-height: calc(100svh - 68px); overflow-y: auto; }
 }
