@@ -1,5 +1,105 @@
 @import "tailwindcss";
 
+.night-sky {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 1;
+  transition: opacity .45s ease;
+}
+
+.night-nebula {
+  position: absolute;
+  width: 42vw;
+  height: 42vw;
+  border-radius: 50%;
+  filter: blur(85px);
+  opacity: .12;
+  animation: night-drift 18s ease-in-out infinite alternate;
+}
+
+.night-nebula-one {
+  top: -18vw;
+  right: -8vw;
+  background: #9b8cff;
+}
+
+.night-nebula-two {
+  bottom: -24vw;
+  left: -12vw;
+  background: #72e6df;
+  animation-delay: -7s;
+  animation-duration: 23s;
+}
+
+.night-stars {
+  position: absolute;
+  inset: 0;
+}
+
+.night-stars i {
+  position: absolute;
+  border-radius: 50%;
+  background: #effaff;
+  box-shadow: 0 0 7px #72e6df88;
+  animation: night-twinkle 4s ease-in-out infinite;
+}
+
+.night-stars i:nth-child(3n) {
+  background: #c7bcff;
+  box-shadow: 0 0 8px #9b8cff88;
+}
+
+.night-shooting-star {
+  position: absolute;
+  top: 15%;
+  left: -15%;
+  width: 110px;
+  height: 1px;
+  border-radius: 50%;
+  background: linear-gradient(90deg, transparent, #72e6dfcc 78%, #ffffff);
+  box-shadow: 0 0 9px #72e6df88;
+  transform: rotate(-24deg);
+  opacity: 0;
+  animation: night-shoot 12s linear infinite;
+}
+
+.night-shooting-star-delayed {
+  top: 44%;
+  animation-delay: 7s;
+  animation-duration: 16s;
+  background: linear-gradient(90deg, transparent, #9b8cffcc 78%, #ffffff);
+  box-shadow: 0 0 9px #9b8cff88;
+}
+
+body > *:not(.night-sky):not(.pl-root) {
+  position: relative;
+  z-index: 1;
+}
+
+html[data-portfolio-theme="light"] .night-sky {
+  opacity: 0;
+  visibility: hidden;
+}
+
+@keyframes night-drift {
+  to { transform: translate3d(5vw, 4vh, 0) scale(1.08); }
+}
+
+@keyframes night-twinkle {
+  0%, 100% { opacity: .18; transform: scale(.75); }
+  45% { opacity: .95; transform: scale(1.15); }
+}
+
+@keyframes night-shoot {
+  0%, 72% { opacity: 0; transform: translate3d(0, 0, 0) rotate(-24deg); }
+  73% { opacity: .9; }
+  82% { opacity: 0; transform: translate3d(125vw, 52vh, 0) rotate(-24deg); }
+  100% { opacity: 0; }
+}
+
 :root {
   --paper: #f4f2eb;
   --ink: #17231e;
@@ -5647,5 +5747,144 @@ html {
 @supports (padding: max(0px)) {
   .site-header {
     padding-top: env(safe-area-inset-top, 0px);
+  }
+}
+
+/* ==========================================
+   LIVE BACKGROUND + DATA/AI CUSTOM CURSOR
+========================================== */
+
+/* Canvas background: sabse peeche */
+.live-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* Content canvas ke upar */
+main {
+  position: relative;
+  z-index: 1;
+}
+
+/* Flat section tints hatayein, taaki live background dikhe.
+   Cards aur text ke colors waise hi rahenge. */
+main > section,
+main > footer {
+  background: transparent !important;
+}
+
+/* ---------- Custom cursor (sirf desktop mouse par) ---------- */
+.cc-ring,
+.cc-dot {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 99998;
+  pointer-events: none;
+}
+
+html.has-custom-cursor .cc-ring,
+html.has-custom-cursor .cc-dot {
+  display: block;
+}
+
+html.has-custom-cursor,
+html.has-custom-cursor * {
+  cursor: none !important;
+}
+
+html.has-custom-cursor input,
+html.has-custom-cursor textarea {
+  cursor: text !important;
+}
+
+/* Outer ring: neural orbit style */
+.cc-ring {
+  width: 34px;
+  height: 34px;
+  margin: -17px 0 0 -17px;
+  border-radius: 50%;
+  border: 1px solid #72e6df99;
+  background: radial-gradient(circle, #6d4fd61f, transparent 70%);
+  box-shadow: 0 0 18px #9b7cff33;
+  transition:
+    width .35s ease,
+    height .35s ease,
+    margin .35s ease,
+    border-color .3s ease,
+    background .3s ease,
+    opacity .3s ease;
+}
+
+/* Dashed orbit jo ghoomta hai */
+.cc-ring::before {
+  content: "";
+  position: absolute;
+  inset: -7px;
+  border-radius: 50%;
+  border: 1px dashed #9b8cff80;
+  animation: cc-spin 5s linear infinite;
+}
+
+/* Hover par bada ho jaye */
+.cc-ring[data-hot="true"] {
+  width: 58px;
+  height: 58px;
+  margin: -29px 0 0 -29px;
+  border-color: #9b8cff;
+  background: radial-gradient(circle, #9b8cff26, transparent 70%);
+}
+
+/* Click par chhota */
+.cc-ring[data-active="true"] {
+  width: 24px;
+  height: 24px;
+  margin: -12px 0 0 -12px;
+}
+
+/* Center dot: AI node */
+.cc-dot {
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #c4a4ff, #72e6df);
+  box-shadow: 0 0 10px #9b8cff;
+  transition: opacity .3s ease;
+}
+
+.cc-ring[data-hot="true"] + .cc-dot {
+  opacity: 0;
+}
+
+@keyframes cc-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Light theme */
+html[data-portfolio-theme="light"] .cc-ring {
+  border-color: #6d4fd6aa;
+  background: radial-gradient(circle, #6d4fd61a, transparent 70%);
+  box-shadow: 0 0 16px #6d4fd626;
+}
+
+html[data-portfolio-theme="light"] .cc-ring[data-hot="true"] {
+  border-color: #1aa6b8;
+  background: radial-gradient(circle, #1aa6b826, transparent 70%);
+}
+
+html[data-portfolio-theme="light"] .cc-dot {
+  background: linear-gradient(135deg, #6d4fd6, #1aa6b8);
+  box-shadow: 0 0 10px #6d4fd680;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cc-ring::before {
+    animation: none;
   }
 }
