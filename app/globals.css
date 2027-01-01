@@ -5750,141 +5750,451 @@ html {
   }
 }
 
+
 /* ==========================================
-   LIVE BACKGROUND + DATA/AI CUSTOM CURSOR
+   PREMIUM NEURAL INTELLIGENCE CURSOR
+   Taufik Ali | Data Science & AI/ML Portfolio
 ========================================== */
 
-/* Canvas background: sabse peeche */
-.live-bg {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
+@media (hover: hover) and (pointer: fine) {
+
+  /* Hide native cursor */
+
+  html.has-custom-cursor,
+  html.has-custom-cursor body,
+  html.has-custom-cursor a,
+  html.has-custom-cursor button,
+  html.has-custom-cursor input,
+  html.has-custom-cursor textarea,
+  html.has-custom-cursor select,
+  html.has-custom-cursor [role="button"] {
+    cursor: none !important;
+  }
+
+  /* Main neural ring */
+
+  .cc-neural-ring {
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    width: 44px;
+    height: 44px;
+
+    margin-left: -22px;
+    margin-top: -22px;
+
+    border: 1px solid rgba(85, 245, 212, 0.85);
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    pointer-events: none;
+    z-index: 99999;
+
+    mix-blend-mode: difference;
+
+    transition:
+      width 0.35s cubic-bezier(.2,.8,.2,1),
+      height 0.35s cubic-bezier(.2,.8,.2,1),
+      margin 0.35s cubic-bezier(.2,.8,.2,1),
+      border-color 0.3s ease,
+      background 0.3s ease,
+      box-shadow 0.3s ease,
+      opacity 0.2s ease;
+  }
+
+  /* Rotating neural orbit */
+
+  .cc-orbit {
+    position: absolute;
+
+    width: 29px;
+    height: 29px;
+
+    border: 1px dashed rgba(85, 245, 212, 0.65);
+    border-radius: 50%;
+
+    animation: neuralOrbit 7s linear infinite;
+    transition: width 0.35s ease, height 0.35s ease;
+  }
+
+  /* Orbit particle */
+
+  .cc-node {
+    position: absolute;
+
+    width: 5px;
+    height: 5px;
+
+    top: -2px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    background: #55f5d4;
+    border-radius: 50%;
+
+    box-shadow:
+      0 0 6px #55f5d4,
+      0 0 12px rgba(85, 245, 212, 0.8);
+  }
+
+  /* Neural crosshair */
+
+  .cc-crosshair {
+    position: absolute;
+
+    width: 18px;
+    height: 18px;
+
+    opacity: 0.8;
+  }
+
+  .cc-crosshair span {
+    position: absolute;
+
+    width: 4px;
+    height: 4px;
+
+    border: 1px solid #55f5d4;
+    border-radius: 50%;
+  }
+
+  .cc-crosshair span:nth-child(1) {
+    top: 0;
+    left: 0;
+  }
+
+  .cc-crosshair span:nth-child(2) {
+    top: 0;
+    right: 0;
+  }
+
+  .cc-crosshair span:nth-child(3) {
+    bottom: 0;
+    left: 0;
+  }
+
+  .cc-crosshair span:nth-child(4) {
+    bottom: 0;
+    right: 0;
+  }
+
+  /* Center glowing point */
+
+  .cc-neural-dot {
+    position: fixed;
+
+    top: 0;
+    left: 0;
+
+    width: 6px;
+    height: 6px;
+
+    margin-left: -3px;
+    margin-top: -3px;
+
+    background: #55f5d4;
+    border-radius: 50%;
+
+    pointer-events: none;
+    z-index: 100000;
+
+    box-shadow:
+      0 0 8px #55f5d4,
+      0 0 18px rgba(85, 245, 212, 0.8);
+  }
+
+  /* Interactive hover effect */
+
+  .cc-neural-ring[data-hot="true"] {
+    width: 64px;
+    height: 64px;
+
+    margin-left: -32px;
+    margin-top: -32px;
+
+    border-color: #55f5d4;
+
+    background: rgba(85, 245, 212, 0.08);
+
+    box-shadow:
+      0 0 20px rgba(85, 245, 212, 0.2),
+      0 0 40px rgba(85, 245, 212, 0.08),
+      inset 0 0 15px rgba(85, 245, 212, 0.08);
+  }
+
+  .cc-neural-ring[data-hot="true"] .cc-orbit {
+    width: 43px;
+    height: 43px;
+  }
+
+  .cc-neural-ring[data-hot="true"] .cc-crosshair {
+    transform: scale(1.15);
+  }
+
+  /* Click animation */
+
+  .cc-neural-ring[data-active="true"] {
+    transform: scale(0.82);
+
+    background: rgba(85, 245, 212, 0.2);
+
+    box-shadow:
+      0 0 25px rgba(85, 245, 212, 0.3);
+  }
+
+  /* Orbital rotation */
+
+  @keyframes neuralOrbit {
+    from {
+      transform: rotate(0deg);
+    }
+
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
 }
 
-/* Content canvas ke upar */
-main {
-  position: relative;
-  z-index: 1;
-}
-
-/* Flat section tints hatayein, taaki live background dikhe.
-   Cards aur text ke colors waise hi rahenge. */
-main > section,
-main > footer {
-  background: transparent !important;
-}
-
-/* ---------- Custom cursor (sirf desktop mouse par) ---------- */
-.cc-ring,
-.cc-dot {
-  display: none;
-  position: fixed;
-  top: 0;
-  left: 0;
-  z-index: 99998;
-  pointer-events: none;
-}
-
-html.has-custom-cursor .cc-ring,
-html.has-custom-cursor .cc-dot {
-  display: block;
-}
-
-html.has-custom-cursor,
-html.has-custom-cursor * {
-  cursor: none !important;
-}
-
-html.has-custom-cursor input,
-html.has-custom-cursor textarea {
-  cursor: text !important;
-}
-
-/* Outer ring: neural orbit style */
-.cc-ring {
-  width: 34px;
-  height: 34px;
-  margin: -17px 0 0 -17px;
-  border-radius: 50%;
-  border: 1px solid #72e6df99;
-  background: radial-gradient(circle, #6d4fd61f, transparent 70%);
-  box-shadow: 0 0 18px #9b7cff33;
-  transition:
-    width .35s ease,
-    height .35s ease,
-    margin .35s ease,
-    border-color .3s ease,
-    background .3s ease,
-    opacity .3s ease;
-}
-
-/* Dashed orbit jo ghoomta hai */
-.cc-ring::before {
-  content: "";
-  position: absolute;
-  inset: -7px;
-  border-radius: 50%;
-  border: 1px dashed #9b8cff80;
-  animation: cc-spin 5s linear infinite;
-}
-
-/* Hover par bada ho jaye */
-.cc-ring[data-hot="true"] {
-  width: 58px;
-  height: 58px;
-  margin: -29px 0 0 -29px;
-  border-color: #9b8cff;
-  background: radial-gradient(circle, #9b8cff26, transparent 70%);
-}
-
-/* Click par chhota */
-.cc-ring[data-active="true"] {
-  width: 24px;
-  height: 24px;
-  margin: -12px 0 0 -12px;
-}
-
-/* Center dot: AI node */
-.cc-dot {
-  width: 6px;
-  height: 6px;
-  margin: -3px 0 0 -3px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, #c4a4ff, #72e6df);
-  box-shadow: 0 0 10px #9b8cff;
-  transition: opacity .3s ease;
-}
-
-.cc-ring[data-hot="true"] + .cc-dot {
-  opacity: 0;
-}
-
-@keyframes cc-spin {
-  to { transform: rotate(360deg); }
-}
-
-/* Light theme */
-html[data-portfolio-theme="light"] .cc-ring {
-  border-color: #6d4fd6aa;
-  background: radial-gradient(circle, #6d4fd61a, transparent 70%);
-  box-shadow: 0 0 16px #6d4fd626;
-}
-
-html[data-portfolio-theme="light"] .cc-ring[data-hot="true"] {
-  border-color: #1aa6b8;
-  background: radial-gradient(circle, #1aa6b826, transparent 70%);
-}
-
-html[data-portfolio-theme="light"] .cc-dot {
-  background: linear-gradient(135deg, #6d4fd6, #1aa6b8);
-  box-shadow: 0 0 10px #6d4fd680;
-}
+/* ==========================================
+   ACCESSIBILITY
+========================================== */
 
 @media (prefers-reduced-motion: reduce) {
-  .cc-ring::before {
-    animation: none;
+  .cc-orbit {
+    animation: none !important;
+  }
+}
+
+/* ==========================================
+   PREMIUM AURORA CURSOR
+   TAUFIK ALI | DATA SCIENCE & AI/ML
+========================================== */
+
+@media (hover: hover) and (pointer: fine) {
+
+  html.has-aurora-cursor,
+  html.has-aurora-cursor body,
+  html.has-aurora-cursor a,
+  html.has-aurora-cursor button,
+  html.has-aurora-cursor input,
+  html.has-aurora-cursor textarea,
+  html.has-aurora-cursor select,
+  html.has-aurora-cursor [role="button"] {
+    cursor: none !important;
+  }
+
+  .aurora-cursor {
+    position: fixed !important;
+
+    top: 0 !important;
+    left: 0 !important;
+
+    width: 42px;
+    height: 42px;
+
+    z-index: 2147483647 !important;
+
+    pointer-events: none !important;
+
+    opacity: 0;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 50%;
+
+    will-change: transform;
+
+    transition:
+      opacity 0.25s ease,
+      width 0.35s cubic-bezier(.2,.8,.2,1),
+      height 0.35s cubic-bezier(.2,.8,.2,1);
+  }
+
+  /* Aurora glow */
+
+  .aurora-glow {
+    position: absolute;
+
+    inset: 0;
+
+    border-radius: 50%;
+
+    background: conic-gradient(
+      from 0deg,
+      #8b5cf6,
+      #38bdf8,
+      #c084fc,
+      #818cf8,
+      #8b5cf6
+    );
+
+    opacity: 0.22;
+
+    filter: blur(11px);
+
+    transform: scale(1.2);
+
+    transition:
+      opacity 0.3s ease,
+      transform 0.3s ease;
+  }
+
+  /* Main diamond */
+
+  .aurora-diamond {
+    position: relative;
+
+    width: 12px;
+    height: 12px;
+
+    transform: rotate(45deg);
+
+    border-radius: 3px;
+
+    background: linear-gradient(
+      135deg,
+      #c4b5fd,
+      #67e8f9
+    );
+
+    box-shadow:
+      0 0 8px rgba(139, 92, 246, 0.55),
+      0 0 18px rgba(56, 189, 248, 0.25);
+
+    transition:
+      transform 0.3s ease,
+      width 0.3s ease,
+      height 0.3s ease;
+  }
+
+  .aurora-diamond span {
+    position: absolute;
+
+    inset: 3px;
+
+    background: white;
+
+    border-radius: 1px;
+  }
+
+  /* Hover icon */
+
+  .aurora-hover-icon {
+    position: absolute;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    color: white;
+
+    opacity: 0;
+
+    transform: scale(0.5);
+
+    transition:
+      opacity 0.25s ease,
+      transform 0.25s ease;
+  }
+
+  /* Hover effect */
+
+  .aurora-cursor[data-hot="true"] {
+    width: 52px;
+    height: 52px;
+  }
+
+  .aurora-cursor[data-hot="true"] .aurora-glow {
+    opacity: 0.5;
+    transform: scale(1.45);
+  }
+
+  .aurora-cursor[data-hot="true"] .aurora-diamond {
+    opacity: 0;
+    transform: rotate(135deg) scale(0.3);
+  }
+
+  .aurora-cursor[data-hot="true"] .aurora-hover-icon {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  /* Click animation */
+
+  .aurora-cursor[data-active="true"] .aurora-glow {
+    transform: scale(1.7);
+    opacity: 0.7;
+  }
+
+  .aurora-cursor[data-active="true"] .aurora-diamond {
+    transform: rotate(45deg) scale(0.75);
+  }
+
+}
+
+/* ==========================================
+   LIGHT MODE
+========================================== */
+
+/*
+  These selectors support common light-theme
+  class and attribute conventions.
+*/
+
+html.light-mode .aurora-glow,
+body.light-mode .aurora-glow,
+html[data-theme="light"] .aurora-glow,
+body[data-theme="light"] .aurora-glow,
+.theme-light .aurora-glow {
+  opacity: 0.3;
+  filter: blur(10px);
+}
+
+html.light-mode .aurora-diamond,
+body.light-mode .aurora-diamond,
+html[data-theme="light"] .aurora-diamond,
+body[data-theme="light"] .aurora-diamond,
+.theme-light .aurora-diamond {
+  background: linear-gradient(
+    135deg,
+    #7855dc,
+    #328acb
+  );
+
+  box-shadow:
+    0 0 8px rgba(120, 85, 220, 0.35),
+    0 0 16px rgba(50, 138, 203, 0.2);
+}
+
+html.light-mode .aurora-diamond span,
+body.light-mode .aurora-diamond span,
+html[data-theme="light"] .aurora-diamond span,
+body[data-theme="light"] .aurora-diamond span,
+.theme-light .aurora-diamond span {
+  background: #ffffff;
+}
+
+html.light-mode .aurora-hover-icon,
+body.light-mode .aurora-hover-icon,
+html[data-theme="light"] .aurora-hover-icon,
+body[data-theme="light"] .aurora-hover-icon,
+.theme-light .aurora-hover-icon {
+  color: #ffffff;
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .aurora-cursor,
+  .aurora-glow,
+  .aurora-diamond,
+  .aurora-hover-icon {
+    transition: none !important;
   }
 }

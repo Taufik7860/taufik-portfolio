@@ -1,8 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+
 import CustomCursor from "./components/CustomCursor";
-import LiveBackground from "./components/LiveBackground";
 import PortfolioLightControl from "./components/PortfolioLightControl";
+
 import "./globals.css";
 
 const geistSans = Geist({
@@ -23,7 +24,9 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://taufik-ali-portfolio.vercel.app"),
+  metadataBase: new URL(
+    "https://taufik-ali-portfolio.vercel.app"
+  ),
   title: "Taufik Ali — Data Science & AI/ML",
   description:
     "Portfolio of Taufik Ali, an aspiring data scientist and AI/ML enthusiast building useful things with data, intelligent systems, and IoT.",
@@ -47,10 +50,15 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        <LiveBackground />
+
         {children}
+
+        {/* Premium Neural Intelligence Cursor */}
         <CustomCursor />
+
+        {/* Portfolio Light Control */}
         <PortfolioLightControl />
+
       </body>
     </html>
   );
